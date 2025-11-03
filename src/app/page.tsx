@@ -9,7 +9,7 @@ export default function Home() {
             API Promise Fulfiller
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Upload or paste your JSON, we&apos;ll extract the slugs, fetch data from a placeholder API, and merge the results for you.
+            Upload or paste your JSON, we&apos;ll extract the slugs, fetch data from the API, and merge the results for you.
           </p>
         </header>
         <ApiPromiseFulfiller />
