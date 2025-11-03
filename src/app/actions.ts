@@ -1,13 +1,20 @@
 "use server";
 
-export async function fetchDataForIndex(index: number): Promise<{ data: any; error: string | null }> {
+export async function fetchDataForSlug(slug: string): Promise<{ data: any; error: string | null }> {
   try {
-    // The API uses 1-based indexing for posts
-    const response = await fetch(`https://jsonplaceholder.typicode.com/posts/${index + 1}`);
+    const encodedSlug = encodeURIComponent(slug);
+    const url = `https://gop-directus.up.railway.app/items/prompts?limit=1&export=json&fields=*,category.*,category.subscriptions_id.*,sub_category.*&filter[slug][_eq]=${encodedSlug}`;
+    
+    const response = await fetch(url);
+    
     if (!response.ok) {
       throw new Error(`API returned status ${response.status}`);
     }
-    const data = await response.json();
+
+    const result = await response.json();
+    // The API returns an array, so we'll take the first item.
+    const data = result.length > 0 ? result[0] : null;
+
     return { data, error: null };
   } catch (error) {
     if (error instanceof Error) {

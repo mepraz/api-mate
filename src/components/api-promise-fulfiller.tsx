@@ -2,7 +2,7 @@
 
 import { useState, type ChangeEvent } from "react";
 import { Copy, Download, FileJson, Loader2, Upload } from "lucide-react";
-import { fetchDataForIndex } from "@/app/actions";
+import { fetchDataForSlug } from "@/app/actions";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -71,7 +71,7 @@ export function ApiPromiseFulfiller() {
       const item = jsonData[i];
       setProgress({ current: i + 1, total: jsonData.length, slug: item.slug });
 
-      const { data, error: apiError } = await fetchDataForIndex(i);
+      const { data, error: apiError } = await fetchDataForSlug(item.slug);
       
       if (apiError) {
         setError(`Error fetching data for slug "${item.slug}": ${apiError}`);
